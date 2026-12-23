@@ -1,11 +1,508 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Jasmine홈페이지</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Jasmine Han - Business, Leadership and Personal Growth">
+
+    <title>Jasmine Han | Personal Website</title>
+
+    <style>
+        :root {
+            --background: #f7f5f0;
+            --dark: #30352f;
+            --gold: #a18b68;
+            --text: #555550;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.8;
+        }
+
+        h1, h2, h3 {
+            font-family: Georgia, serif;
+            color: var(--dark);
+            font-weight: normal;
+        }
+
+        /* Navigation */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--background);
+            border-bottom: 1px solid #dedbd3;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: auto;
+            padding: 22px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-family: Georgia, serif;
+            font-size: 23px;
+            letter-spacing: 3px;
+            color: var(--dark);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        /* Main introduction */
+
+        .hero {
+            max-width: 1200px;
+            margin: auto;
+            min-height: 85vh;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            align-items: center;
+            gap: 60px;
+            padding: 70px 6%;
+        }
+
+        .subtitle {
+            color: var(--gold);
+            font-size: 12px;
+            letter-spacing: 3px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 5vw, 65px);
+            line-height: 1.2;
+            margin-bottom: 25px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            max-width: 500px;
+            margin-bottom: 30px;
+        }
+
+        .portrait {
+            min-height: 440px;
+            background: #e6e0d5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .portrait img {
+            width: 100%;
+            height: 520px;
+            object-fit: cover;
+        }
+
+        .button {
+            display: inline-block;
+            background: var(--dark);
+            color: white;
+            padding: 14px 30px;
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            background: var(--gold);
+        }
+
+        /* General sections */
+
+        section {
+            scroll-margin-top: 120px;
+        }
+
+        .section {
+            padding: 90px 7%;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 38px;
+            margin-bottom: 30px;
+        }
+
+        .about {
+            background: #eae6dd;
+            text-align: center;
+        }
+
+        .about p {
+            max-width: 750px;
+            margin: 20px auto;
+            font-size: 17px;
+        }
+
+        /* Professional journey */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: white;
+            padding: 35px 28px;
+            border-top: 3px solid var(--gold);
+        }
+
+        .card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .number {
+            color: var(--gold);
+            font-size: 13px;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        /* Philosophy */
+
+        .philosophy {
+            background: var(--dark);
+            color: #e6e3dc;
+            text-align: center;
+        }
+
+        .philosophy h2 {
+            color: white;
+        }
+
+        .quote {
+            font-family: Georgia, serif;
+            font-size: clamp(24px, 4vw, 36px);
+            font-style: italic;
+            max-width: 800px;
+            margin: 30px auto;
+        }
+
+        /* Journal */
+
+        .journal {
+            text-align: center;
+        }
+
+        /* Contact */
+
+        .contact {
+            background: #eae6dd;
+            text-align: center;
+        }
+
+        .contact p {
+            margin-bottom: 25px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        /* Mobile layout */
+
+        @media (max-width: 768px) {
+            nav {
+                justify-content: center;
+            }
+
+            nav ul {
+                justify-content: center;
+                gap: 14px;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 50px 7%;
+                gap: 35px;
+                min-height: auto;
+            }
+
+            .portrait {
+                min-height: 320px;
+            }
+
+            .portrait img {
+                height: 420px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 65px 7%;
+            }
+        }
+    </style>
 </head>
+
 <body>
-  <h1>안녕하세요! 저는 Jasmine이에요.</h1>
-  <h2>hello</h2>
-  <p>여기는 제 첫 홈페이지예요!</p>
+
+    <header>
+        <nav>
+            <div class="logo">JASMINE HAN.</div>
+
+            <ul>
+                <li><a href="#home">HOME</a></li>
+                <li><a href="#about">ABOUT</a></li>
+                <li><a href="#journey">JOURNEY</a></li>
+                <li><a href="#philosophy">PHILOSOPHY</a></li>
+                <li><a href="#journal">JOURNAL</a></li>
+                <li><a href="#contact">CONTACT</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HOME -->
+
+    <section class="hero" id="home">
+
+        <div>
+            <div class="subtitle">
+                LEADERSHIP · BUSINESS · LIFE
+            </div>
+
+            <h1>
+                Building businesses.<br>
+                Growing people.<br>
+                Living with purpose.
+            </h1>
+
+            <p>
+                I'm Jasmine Han, a Korean business leader
+                based in Vietnam, passionate about business,
+                leadership, and continuous personal growth.
+            </p>
+
+            <a href="#about" class="button">
+                EXPLORE MY STORY
+            </a>
+        </div>
+
+        <div class="portrait">
+            <img src="profile.jpg"
+                 alt="Jasmine Han"
+                 onerror="this.parentElement.textContent='Your profile photo here'">
+        </div>
+
+    </section>
+
+    <!-- ABOUT ME -->
+
+    <section class="section about" id="about">
+        <div class="container">
+
+            <div class="subtitle">GET TO KNOW ME</div>
+
+            <h2 class="section-title">About Me</h2>
+
+            <p>
+                Originally from South Korea and based in
+                Ho Chi Minh City, Vietnam, I have developed
+                my professional journey across cultures,
+                industries, and business environments.
+            </p>
+
+            <p>
+                My interests extend beyond business management
+                to organizational development, leadership,
+                meaningful relationships, and lifelong learning.
+            </p>
+
+            <p>
+                I believe that sustainable success comes from
+                developing both businesses and the people
+                behind them.
+            </p>
+
+        </div>
+    </section>
+
+    <!-- PROFESSIONAL JOURNEY -->
+
+    <section class="section" id="journey">
+        <div class="container">
+
+            <h2 class="section-title">
+                Professional Journey
+            </h2>
+
+            <div class="cards">
+
+                <article class="card">
+                    <div class="number">01 / BUSINESS</div>
+                    <h3>Business Management</h3>
+                    <p>
+                        Manufacturing, international business,
+                        strategic planning, and operational
+                        development.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <div class="number">02 / LEADERSHIP</div>
+                    <h3>People & Organization</h3>
+                    <p>
+                        Building stronger teams through
+                        leadership, talent development,
+                        and organizational improvement.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <div class="number">03 / GLOBAL</div>
+                    <h3>Global Perspective</h3>
+                    <p>
+                        Connecting different cultures,
+                        exploring international opportunities,
+                        and building lasting business relationships.
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PHILOSOPHY -->
+
+    <section class="section philosophy" id="philosophy">
+        <div class="container">
+
+            <h2 class="section-title">
+                My Philosophy
+            </h2>
+
+            <div class="quote">
+                "Success is not only about what we build,
+                but also about who we become along the way."
+            </div>
+
+            <p>
+                Integrity. Responsibility. Curiosity. Growth.
+            </p>
+
+        </div>
+    </section>
+
+    <!-- JOURNAL -->
+
+    <section class="section journal" id="journal">
+        <div class="container">
+
+            <h2 class="section-title">
+                Thoughts & Reflections
+            </h2>
+
+            <p>
+                A space to share my thoughts on leadership,
+                business, personal development,
+                and the lessons life teaches us.
+            </p>
+
+            <div class="cards">
+
+                <article class="card">
+                    <h3>Leadership</h3>
+                    <p>Reflections on leading with responsibility.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Business</h3>
+                    <p>Ideas on strategy and sustainable growth.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Life</h3>
+                    <p>Lessons, experiences, and personal growth.</p>
+                </article>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+
+    <section class="section contact" id="contact">
+        <div class="container">
+
+            <h2 class="section-title">Let's Connect</h2>
+
+            <p>
+                Open to meaningful conversations,
+                professional connections, and new perspectives.
+            </p>
+
+            <!-- Replace with your public email address -->
+            <a href="mailto:your-email@example.com" class="button">
+                GET IN TOUCH
+            </a>
+
+        </div>
+    </section>
+
+    <footer>
+        &copy; <span id="year"></span> JASMINE HAN.
+        ALL RIGHTS RESERVED.
+    </footer>
+
+    <script>
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+    </script>
+
 </body>
 </html>
